@@ -170,6 +170,7 @@ cython_debug/
 
 # logs
 log/
+rosbags/
 
 # exported videos
 videos
@@ -180,6 +181,3 @@ videos
 
 # md files
 *.md
-
-# txt files
-*.txt
