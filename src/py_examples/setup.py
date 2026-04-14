@@ -13,7 +13,7 @@ setup(
         ("share/" + package_name, ["package.xml"]),
     ],
     include_package_data=True,
-    install_requires=["setuptools"],
+    install_requires=["setuptools", "ruckig"],
     zip_safe=True,
     maintainer="qyd",
     maintainer_email="qiuyidong@zhiyuan-robot.com",

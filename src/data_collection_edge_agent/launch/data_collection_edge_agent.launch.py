@@ -7,7 +7,7 @@ from launch_ros.actions import Node
 def generate_launch_description():
     bag_root_dir_arg = DeclareLaunchArgument(
         "bag_root_dir",
-        default_value="./",
+        default_value="./rosbags",
         description="Root directory where timestamped MCAP bag folders are created.",
     )
 

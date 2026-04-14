@@ -130,6 +130,8 @@ class JointControllerNode(Node):
         self.lock = Lock()
         self.joint_info = robot_model[area]
         self.dofs = dofs
+        self.joint_name_to_index = {joint.name: i for i, joint in enumerate(self.joint_info)}
+        self.received_joint_state = [False] * dofs
         self.ruckig = ruckig.Ruckig(dofs, 0.002)  # 2 ms control period
         self.input = ruckig.InputParameter(dofs)
         self.output = ruckig.OutputParameter(dofs)
@@ -163,7 +165,18 @@ class JointControllerNode(Node):
         Joint state callback
         Receives and processes joint state messages
         """
-        self.ruckig_initialized = True
+        with self.lock:
+            for state in msg.joints:
+                idx = self.joint_name_to_index.get(state.name)
+                if idx is None:
+                    continue
+                self.input.current_position[idx] = state.position
+                self.input.current_velocity[idx] = state.velocity
+                self.input.current_acceleration[idx] = 0.0
+                self.received_joint_state[idx] = True
+
+            if all(self.received_joint_state):
+                self.ruckig_initialized = True
 
     def control_callback(self, joint_idx):
         """
@@ -206,12 +219,20 @@ class JointControllerNode(Node):
             joint_name: joint name
             position: target position
         """
-        p_s = [0.0] * self.dofs
-        joint_idx = 0
-        for i, joint in enumerate(self.joint_info):
-            if joint.name == joint_name:
-                p_s[i] = position
-                joint_idx = i
+        if not self.ruckig_initialized:
+            self.get_logger().warn("Joint state not ready yet; skip command until first full state is received.")
+            return
+
+        joint_idx = self.joint_name_to_index.get(joint_name)
+        if joint_idx is None:
+            self.get_logger().error(f"Unknown joint name: {joint_name}")
+            return
+
+        with self.lock:
+            # Keep non-target joints at their current positions to avoid unintended movement.
+            p_s = list(self.input.current_position)
+            p_s[joint_idx] = position
+
         self.input.target_position = p_s
         self.input.target_velocity = [0.0] * self.dofs
         self.input.target_acceleration = [0.0] * self.dofs

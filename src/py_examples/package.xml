@@ -9,6 +9,7 @@
 
   <depend>aimdk_msgs</depend>
 
+  <exec_depend>python3-ruckig</exec_depend>
   <exec_depend>libncurses-dev</exec_depend>
 
   <test_depend>ament_copyright</test_depend>
