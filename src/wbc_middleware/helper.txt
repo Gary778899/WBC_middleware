@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0.0",
+  "task": "x2_deployment",
+  "num_observations": 47,
+  "num_actions": 12,
+  "policy": {
+    "policy_is_recurrent": true,
+    "rnn_type": "lstm",
+    "rnn_hidden_size": 64,
+    "rnn_num_layers": 1
+  },
+  "control": {
+    "control_type": "P",
+    "action_scale": 0.25,
+    "decimation": 4,
+    "kp": {
+      "hip_yaw_joint": 120.0,
+      "hip_roll_joint": 120.0,
+      "hip_pitch_joint": 120.0,
+      "knee_joint": 150.0,
+      "ankle_pitch_joint": 40.0,
+      "ankle_roll_joint": 30.0
+    },
+    "kd": {
+      "hip_yaw_joint": 5.0,
+      "hip_roll_joint": 5.0,
+      "hip_pitch_joint": 5.0,
+      "knee_joint": 5.0,
+      "ankle_pitch_joint": 3.0,
+      "ankle_roll_joint": 2.0
+    }
+  },
+  "normalization": {
+    "obs_scales": {
+      "ang_vel": 0.25,
+      "dof_pos": 1.0,
+      "dof_vel": 0.05,
+      "lin_vel": 2.0
+    },
+    "clip_observations": 100.0,
+    "clip_actions": 100.0
+  },
+  "onnx_opset_version": 17
+}

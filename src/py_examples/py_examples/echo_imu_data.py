@@ -12,7 +12,7 @@ class ImuPrinterPy(Node):
         super().__init__('imu_printer')
         self.declare_parameter('imu_topic', '/aima/hal/imu/chest/state')
         # Can be replaced with other IMU topic names.
-        # Waist IMU: /aima/hal/imu/torse/state
+        # Waist IMU: /aima/hal/imu/torso/state
         # LiDAR IMU: /aima/hal/sensor/lidar_chest_front/imu
         self.topic = self.get_parameter(
             'imu_topic').get_parameter_value().string_value

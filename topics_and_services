@@ -45,3 +45,456 @@
 /aimdk_5Fmsgs/srv/SetMute
 /aimdk_5Fmsgs/srv/SetVolume
 /face_ui_proxy/status
+
+
+
+(.venv) gary@FSC:~/projects/aimdk$ ros2 topic echo /aima/hal/joint/leg/command --once
+header:
+  stamp:
+    sec: 1776050177
+    nanosec: 48040796
+  frame_id: ''
+  sequence: 497831
+  meas_stamp:
+    sec: 0
+    nanosec: 0
+joints:
+- name: left_hip_pitch_joint
+  position: 0.0
+  velocity: 0.0
+  effort: 0.0
+  stiffness: 0.0
+  damping: 0.0
+- name: left_hip_roll_joint
+  position: 0.0
+  velocity: 0.0
+  effort: 0.0
+  stiffness: 0.0
+  damping: 0.0
+- name: left_hip_yaw_joint
+  position: 0.0
+  velocity: 0.0
+  effort: 0.0
+  stiffness: 0.0
+  damping: 0.0
+- name: left_knee_joint
+  position: 0.0
+  velocity: 0.0
+  effort: 0.0
+  stiffness: 0.0
+  damping: 0.0
+- name: left_ankle_pitch_joint
+  position: 0.0
+  velocity: 0.0
+  effort: 0.0
+  stiffness: 0.0
+  damping: 0.0
+- name: left_ankle_roll_joint
+  position: 0.0
+  velocity: 0.0
+  effort: 0.0
+  stiffness: 0.0
+  damping: 0.0
+- name: right_hip_pitch_joint
+  position: 0.0
+  velocity: 0.0
+  effort: 0.0
+  stiffness: 0.0
+  damping: 0.0
+- name: right_hip_roll_joint
+  position: 0.0
+  velocity: 0.0
+  effort: 0.0
+  stiffness: 0.0
+  damping: 0.0
+- name: right_hip_yaw_joint
+  position: 0.0
+  velocity: 0.0
+  effort: 0.0
+  stiffness: 0.0
+  damping: 0.0
+- name: right_knee_joint
+  position: 0.0
+  velocity: 0.0
+  effort: 0.0
+  stiffness: 0.0
+  damping: 0.0
+- name: right_ankle_pitch_joint
+  position: 0.0
+  velocity: 0.0
+  effort: 0.0
+  stiffness: 0.0
+  damping: 0.0
+- name: right_ankle_roll_joint
+  position: 0.0
+  velocity: 0.0
+  effort: 0.0
+  stiffness: 0.0
+  damping: 0.0
+---
+(.venv) gary@FSC:~/projects/aimdk$ ros2 topic echo /aima/hal/joint/state/command --once
+WARNING: topic [/aima/hal/joint/state/command] does not appear to be published yet
+Could not determine the type for the passed topic
+(.venv) gary@FSC:~/projects/aimdk$ ros2 topic echo /aima/hal/joint/leg/state --once
+header:
+  stamp:
+    sec: 1776050204
+    nanosec: 199100642
+  frame_id: x2_leg
+  sequence: 511363
+  meas_stamp:
+    sec: 0
+    nanosec: 0
+state:
+  value: 0
+joints:
+- name: left_hip_pitch_joint
+  position: -0.19452524185180664
+  velocity: -0.0061054229736328125
+  effort: -0.3223419189453125
+  coil_temp: 32
+  motor_temp: 28
+  motor_vol: 52
+- name: left_hip_roll_joint
+  position: 0.03959512710571289
+  velocity: -0.0061054229736328125
+  effort: -0.08791351318359375
+  coil_temp: 32
+  motor_temp: 27
+  motor_vol: 51
+- name: left_hip_yaw_joint
+  position: 0.00795745849609375
+  velocity: 0.0061054229736328125
+  effort: 0.14652252197265625
+  coil_temp: 32
+  motor_temp: 26
+  motor_vol: 51
+- name: left_knee_joint
+  position: -0.04534769058227539
+  velocity: -0.0061054229736328125
+  effort: -0.08791351318359375
+  coil_temp: 31
+  motor_temp: 28
+  motor_vol: 52
+- name: left_ankle_pitch_joint
+  position: 0.05800294876098633
+  velocity: 0.0061054229736328125
+  effort: 0.08791351318359375
+  coil_temp: 33
+  motor_temp: 27
+  motor_vol: 51
+- name: left_ankle_roll_joint
+  position: -0.039403438568115234
+  velocity: 0.0061054229736328125
+  effort: 0.02930450439453125
+  coil_temp: 36
+  motor_temp: 31
+  motor_vol: 52
+- name: right_hip_pitch_joint
+  position: -0.23210716247558594
+  velocity: 0.0061054229736328125
+  effort: 0.08791351318359375
+  coil_temp: 32
+  motor_temp: 28
+  motor_vol: 51
+- name: right_hip_roll_joint
+  position: 0.03844451904296875
+  velocity: -0.0061054229736328125
+  effort: -0.08791351318359375
+  coil_temp: 32
+  motor_temp: 29
+  motor_vol: 52
+- name: right_hip_yaw_joint
+  position: -0.007381916046142578
+  velocity: 0.0061054229736328125
+  effort: -0.02930450439453125
+  coil_temp: 32
+  motor_temp: 27
+  motor_vol: 52
+- name: right_knee_joint
+  position: -0.018503665924072266
+  velocity: 0.0061054229736328125
+  effort: -0.02930450439453125
+  coil_temp: 31
+  motor_temp: 26
+  motor_vol: 51
+- name: right_ankle_pitch_joint
+  position: 0.06682300567626953
+  velocity: -0.0061054229736328125
+  effort: -0.02930450439453125
+  coil_temp: 33
+  motor_temp: 27
+  motor_vol: 52
+- name: right_ankle_roll_joint
+  position: -0.026364803314208984
+  velocity: 0.0061054229736328125
+  effort: 0.02930450439453125
+  coil_temp: 35
+  motor_temp: 30
+  motor_vol: 52
+---
+
+(.venv) gary@FSC:~/projects/aimdk$ ros2 topic hz /aima/hal/joint/leg/command
+average rate: 500.151
+        min: 0.000s max: 0.003s std dev: 0.00020s window: 502
+average rate: 500.073
+        min: 0.000s max: 0.003s std dev: 0.00021s window: 1002
+average rate: 500.045
+        min: 0.000s max: 0.004s std dev: 0.00023s window: 1502
+average rate: 500.004
+        min: 0.000s max: 0.004s std dev: 0.00023s window: 2002
+^C(.venv) gary@FSC:~/projects/aimdk$ ros2 topic hz /aima/hal/joint/leg/state
+average rate: 1000.089
+        min: 0.000s max: 0.003s std dev: 0.00019s window: 1002
+average rate: 1000.027
+        min: 0.000s max: 0.003s std dev: 0.00019s window: 2002
+average rate: 999.755
+        min: 0.000s max: 0.006s std dev: 0.00024s window: 3002
+average rate: 999.805
+        min: 0.000s max: 0.006s std dev: 0.00024s window: 4002
+
+---
+
+(.venv) gary@FSC:~/projects/aimdk$ ros2 topic info /aima/hal/joint/leg/state -v
+Type: aimdk_msgs/msg/JointStateArray
+
+Publisher count: 1
+
+Node name: hal_ethercat_x21407
+Node namespace: /
+Topic type: aimdk_msgs/msg/JointStateArray
+Endpoint type: PUBLISHER
+GID: 01.0f.12.2a.7f.05.7e.c2.00.00.00.00.00.00.13.03.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: BEST_EFFORT
+  History (Depth): UNKNOWN
+  Durability: TRANSIENT_LOCAL
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+Subscription count: 2
+
+Node name: soc0_drp_ros2_node1412
+Node namespace: /
+Topic type: aimdk_msgs/msg/JointStateArray
+Endpoint type: SUBSCRIPTION
+GID: 01.0f.12.2a.84.05.1d.2a.00.00.00.00.00.00.30.04.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: BEST_EFFORT
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+Node name: mc_ros2_node2217
+Node namespace: /
+Topic type: aimdk_msgs/msg/JointStateArray
+Endpoint type: SUBSCRIPTION
+GID: 01.0f.12.2a.a9.08.25.f9.00.00.00.00.00.00.1c.04.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: BEST_EFFORT
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+(.venv) gary@FSC:~/projects/aimdk$ ros2 topic info /aima/hal/joint/leg/command -v
+Type: aimdk_msgs/msg/JointCommandArray
+
+Publisher count: 1
+
+Node name: mc_ros2_node2217
+Node namespace: /
+Topic type: aimdk_msgs/msg/JointCommandArray
+Endpoint type: PUBLISHER
+GID: 01.0f.12.2a.a9.08.25.f9.00.00.00.00.00.00.14.03.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: BEST_EFFORT
+  History (Depth): UNKNOWN
+  Durability: TRANSIENT_LOCAL
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+Subscription count: 2
+
+Node name: hal_ethercat_x21407
+Node namespace: /
+Topic type: aimdk_msgs/msg/JointCommandArray
+Endpoint type: SUBSCRIPTION
+GID: 01.0f.12.2a.7f.05.7e.c2.00.00.00.00.00.00.14.04.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: BEST_EFFORT
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+Node name: soc0_drp_ros2_node1412
+Node namespace: /
+Topic type: aimdk_msgs/msg/JointCommandArray
+Endpoint type: SUBSCRIPTION
+GID: 01.0f.12.2a.84.05.1d.2a.00.00.00.00.00.00.32.04.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: BEST_EFFORT
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+agi@agi:~$ ros2 topic echo /aima/hal/imu/chest/state --once
+header:
+  stamp:
+    sec: 1777431782
+    nanosec: 245763979
+  frame_id: base_link
+orientation:
+  x: 0.010075113736093044
+  y: 0.2573681175708771
+  z: -0.0013774174731224775
+  w: 0.9662599563598633
+orientation_covariance:
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+angular_velocity:
+  x: 0.002018795740469656
+  y: 0.0019384650231982386
+  z: 0.0012990057156592866
+angular_velocity_covariance:
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+linear_acceleration:
+  x: -4.8798146528139705
+  y: 0.1888196769280359
+  z: 8.506415543183683
+linear_acceleration_covariance:
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+---
+
+agi@agi:~$ ros2 topic echo /aima/hal/imu/torso/state --once
+header:
+  stamp:
+    sec: 1777431836
+    nanosec: 697203588
+  frame_id: base_link
+orientation:
+  x: 7.858347817091271e-05
+  y: 0.07615010440349579
+  z: 0.0014388627605512738
+  w: 0.9970952868461609
+orientation_covariance:
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+angular_velocity:
+  x: -6.0941233558101175e-05
+  y: -0.0002533548986452967
+  z: 0.0010231954633726627
+angular_velocity_covariance:
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+linear_acceleration:
+  x: -1.491764159888029
+  y: -0.005352004007089999
+  z: 9.69196972785294
+linear_acceleration_covariance:
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+---
+
+
+agi@agi:~/lx2501_3-v0.9.0.4$ python3 src/dev/test.py 
+[INFO] [1777447472.891142525] [control_middleware]: Middleware started. Building observations...
+[INFO] [1777447473.901110486] [control_middleware]: 
+--- FULL OBSERVATION (47 Dims) ---
+-0.000, 0.000, 0.001, 0.066, 0.009, -0.998, 0.000, 0.000, 0.000, -0.021, -0.023, -0.038, -0.019, -0.017, 0.020, -0.021, 0.025, 0.008, -0.043, -0.003, -0.014, -0.000, -0.000, 0.000, -0.000, 0.000, 0.000, 0.000, -0.000, 0.000, 0.000, -0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.841, 0.540
+----------------------------------
+[INFO] [1777447474.900320399] [control_middleware]: 
+--- FULL OBSERVATION (47 Dims) ---
+0.001, 0.001, -0.000, 0.066, 0.008, -0.998, 0.000, 0.000, 0.000, -0.021, -0.023, -0.038, -0.019, -0.017, 0.020, -0.021, 0.025, 0.008, -0.043, -0.003, -0.014, -0.000, -0.000, 0.000, -0.000, 0.000, 0.000, 0.000, -0.000, 0.000, 0.000, -0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.909, -0.416
+----------------------------------
+[INFO] [1777447475.900160099] [control_middleware]: 
+--- FULL OBSERVATION (47 Dims) ---
+-0.001, -0.000, -0.001, 0.066, 0.009, -0.998, 0.000, 0.000, 0.000, -0.021, -0.023, -0.038, -0.019, -0.017, 0.020, -0.021, 0.025, 0.008, -0.043, -0.003, -0.014, -0.000, -0.000, 0.000, -0.000, 0.000, 0.000, 0.000, -0.000, 0.000, 0.000, -0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.141, -0.990
+----------------------------------
+[INFO] [1777447476.901818620] [control_middleware]: 
+--- FULL OBSERVATION (47 Dims) ---
+-0.000, 0.000, -0.000, 0.066, 0.009, -0.998, 0.000, 0.000, 0.000, -0.021, -0.023, -0.038, -0.019, -0.017, 0.020, -0.021, 0.025, 0.008, -0.043, -0.003, -0.014, -0.000, -0.000, 0.000, -0.000, 0.000, 0.000, 0.000, -0.000, 0.000, 0.000, -0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, -0.757, -0.654
+----------------------------------
+[INFO] [1777447477.900223546] [control_middleware]: 
+--- FULL OBSERVATION (47 Dims) ---
+-0.000, -0.000, -0.000, 0.066, 0.009, -0.998, 0.000, 0.000, 0.000, -0.021, -0.023, -0.038, -0.019, -0.017, 0.020, -0.021, 0.025, 0.008, -0.043, -0.003, -0.014, -0.000, -0.000, 0.000, -0.000, 0.000, 0.000, 0.000, -0.000, 0.000, 0.000, -0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, -0.959, 0.284
+----------------------------------
+[INFO] [1777447478.900231836] [control_middleware]: 
+--- FULL OBSERVATION (47 Dims) ---
+0.001, 0.001, -0.000, 0.066, 0.009, -0.998, 0.000, 0.000, 0.000, -0.021, -0.023, -0.038, -0.019, -0.017, 0.020, -0.021, 0.025, 0.008, -0.043, -0.003, -0.014, -0.000, -0.000, 0.000, -0.000, 0.000, 0.000, 0.000, -0.000, 0.000, 0.000, -0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, -0.279, 0.960
+----------------------------------
+[INFO] [1777447479.900146514] [control_middleware]: 
+--- FULL OBSERVATION (47 Dims) ---
+-0.000, 0.001, 0.000, 0.066, 0.009, -0.998, 0.000, 0.000, 0.000, -0.021, -0.023, -0.038, -0.019, -0.017, 0.020, -0.021, 0.025, 0.008, -0.043, -0.003, -0.014, -0.000, -0.000, 0.000, -0.000, 0.000, 0.000, 0.000, -0.000, 0.000, 0.000, -0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.657, 0.754
+----------------------------------
+[INFO] [1777447480.900151326] [control_middleware]: 
+--- FULL OBSERVATION (47 Dims) ---
+-0.000, -0.000, -0.001, 0.066, 0.008, -0.998, 0.000, 0.000, 0.000, -0.021, -0.023, -0.038, -0.019, -0.017, 0.020, -0.021, 0.025, 0.008, -0.043, -0.003, -0.014, -0.000, -0.000, 0.000, -0.000, 0.000, 0.000, 0.000, -0.000, 0.000, 0.000, -0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.989, -0.146
+----------------------------------
+[INFO] [1777447481.900210153] [control_middleware]: 
+--- FULL OBSERVATION (47 Dims) ---
+-0.000, 0.000, -0.000, 0.066, 0.008, -0.998, 0.000, 0.000, 0.000, -0.021, -0.023, -0.038, -0.019, -0.017, 0.020, -0.021, 0.025, 0.008, -0.043, -0.003, -0.014, -0.000, -0.000, 0.000, -0.000, 0.000, 0.000, 0.000, -0.000, 0.000, 0.000, -0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.412, -0.911
+----------------------------------
+[INFO] [1777447482.900188012] [control_middleware]: 
+--- FULL OBSERVATION (47 Dims) ---
+-0.000, 0.000, 0.001, 0.066, 0.009, -0.998, 0.000, 0.000, 0.000, -0.021, -0.023, -0.038, -0.019, -0.017, 0.020, -0.021, 0.025, 0.008, -0.043, -0.003, -0.014, -0.000, -0.000, 0.000, -0.000, 0.000, 0.000, 0.000, -0.000, 0.000, 0.000, -0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, -0.544, -0.839
+----------------------------------
