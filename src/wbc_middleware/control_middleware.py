@@ -5,6 +5,7 @@ from rclpy.node import Node
 from rclpy.qos import qos_profile_sensor_data
 from sensor_msgs.msg import Imu
 from aimdk_msgs.msg import JointStateArray
+import onnxruntime as ort
 
 JOINT_ORDER = [
     "left_hip_pitch_joint", "left_hip_roll_joint", "left_hip_yaw_joint",
@@ -66,6 +67,17 @@ class ControlMiddleware(Node):
         self.timer = self.create_timer(0.02, self._control_loop)
         self.get_logger().info("Middleware started. Building observations...")
 
+        # Load ONNX policy
+        self.ort_session = ort.InferenceSession('src/wbc_middleware/policy.onnx')
+
+        # Initialize LSTM states (h, c) as zeros
+        self.num_envs = 1
+        self.hidden_dim = 64
+        self.h_state = np.zeros((1, self.num_envs, self.hidden_dim), dtype=np.float32)
+        self.c_state = np.zeros((1, self.num_envs, self.hidden_dim), dtype=np.float32)
+        self.reset_lstm_memory()
+        self.get_logger().info("ONNX policy loaded and LSTM states initialized.")
+
     def imu_callback(self, msg):
         self.state.quat = np.array([msg.orientation.x, msg.orientation.y, msg.orientation.z, msg.orientation.w])
         self.state.gyro = np.array([msg.angular_velocity.x, msg.angular_velocity.y, msg.angular_velocity.z])
@@ -80,14 +92,26 @@ class ControlMiddleware(Node):
         self.joints_ready = True
 
     def _control_loop(self):
-        if not (self.imu_ready and self.joints_ready):
-            return
+        # if not (self.imu_ready and self.joints_ready):
+        #     return
         
         # Update your phase here (example: 50Hz step)
         self.phase = (self.phase + 0.02) % (2 * np.pi)
         
         # Build the vector
         obs = self.build_observations()
+
+        # Prepare ONNX inputs
+        inputs = {"obs": obs, "hidden_state": self.h_state, "cell_state": self.c_state}
+        action, next_hidden_state, next_cell_state = self.ort_session.run(None, inputs)
+
+        # Update LSTM states
+        self.h_state = next_hidden_state
+        self.c_state = next_cell_state
+        self.state.last_action = action.flatten() # Store last action for next obs
+
+        # 5. Publish Command (Optional for now)
+        # self.publish_action(action.flatten())
 
         # Handle the 1-second print (50Hz * 1s = 50 steps)
         self.print_counter += 1
@@ -121,6 +145,12 @@ class ControlMiddleware(Node):
         ]).astype(np.float32).reshape(1, -1)
 
         return obs
+    
+    def reset_lstm_memory(self):
+        self.h_state.fill(0.0)
+        self.c_state.fill(0.0)
+        self.state.last_action.fill(0.0)
+        self.get_logger().info("LSTM memory reset to zeros.")
 
 def main():
     rclpy.init()

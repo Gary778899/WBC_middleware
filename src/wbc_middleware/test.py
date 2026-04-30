@@ -2,9 +2,10 @@
 import rclpy
 import numpy as np
 from rclpy.node import Node
-from rclpy.qos import qos_profile_sensor_data, QoSProfile, ReliabilityPolicy, HistoryPolicy
+from rclpy.qos import qos_profile_sensor_data
 from sensor_msgs.msg import Imu
-from aimdk_msgs.msg import JointStateArray, JointCommandArray, JointCommand
+from aimdk_msgs.msg import JointStateArray
+import onnxruntime as ort
 
 JOINT_ORDER = [
     "left_hip_pitch_joint", "left_hip_roll_joint", "left_hip_yaw_joint",
@@ -12,12 +13,6 @@ JOINT_ORDER = [
     "right_hip_pitch_joint", "right_hip_roll_joint", "right_hip_yaw_joint",
     "right_knee_joint", "right_ankle_pitch_joint", "right_ankle_roll_joint"
 ]
-
-command_qos = QoSProfile(
-    reliability=ReliabilityPolicy.RELIABLE,
-    history=HistoryPolicy.KEEP_LAST,
-    depth=10
-)
 
 def get_gravity_orientation_xyzw(quaternion):
     qx, qy, qz, qw = quaternion
@@ -41,7 +36,6 @@ class RobotState:
         self.joint_pos = np.zeros(12)
         self.joint_vel = np.zeros(12)
         self.last_action = np.zeros(12)
-        self.vendor_command = np.zeros(12)
         self.default_joint_dict = {
             'left_hip_pitch_joint' : -0.248, 'left_hip_roll_joint' : 0.0, 'left_hip_yaw_joint' : 0.0,
             'left_knee_joint' : 0.5303, 'left_ankle_pitch_joint' : -0.2823, 'left_ankle_roll_joint' : 0.0,
@@ -63,14 +57,26 @@ class ControlMiddleware(Node):
         self.commands = np.zeros(3) # x_vel, y_vel, yaw_vel
         self.phase = 0.0
         
+        self.print_counter = 0 # Initialize the counter
         self.imu_ready = False
         self.joints_ready = False
 
         self.create_subscription(Imu, '/aima/hal/imu/torso/state', self.imu_callback, qos_profile_sensor_data)
         self.create_subscription(JointStateArray, '/aima/hal/joint/leg/state', self.joint_state_callback, qos_profile_sensor_data)
-        self.create_subscription(JointCommandArray, '/aima/hal/joint/leg/command', self.vendor_command_callback, command_qos)
+
         self.timer = self.create_timer(0.02, self._control_loop)
         self.get_logger().info("Middleware started. Building observations...")
+
+        # Load ONNX policy
+        self.ort_session = ort.InferenceSession('policy.onnx')
+        self.reset_lstm_memory()
+
+        # Initialize LSTM states (h, c) as zeros
+        self.num_envs = 1
+        self.hidden_dim = 64
+        self.h_state = np.zeros((1, self.num_envs, self.hidden_dim), dtype=np.float32)
+        self.c_state = np.zeros((1, self.num_envs, self.hidden_dim), dtype=np.float32)
+        self.get_logger().info("ONNX policy loaded and LSTM states initialized.")
 
     def imu_callback(self, msg):
         self.state.quat = np.array([msg.orientation.x, msg.orientation.y, msg.orientation.z, msg.orientation.w])
@@ -85,13 +91,6 @@ class ControlMiddleware(Node):
                 self.state.joint_vel[idx] = joint_data.velocity
         self.joints_ready = True
 
-    def vendor_command_callback(self, msg: JointCommandArray):
-            """Logic: Capture what the vendor controller is currently commanding."""
-            for cmd in msg.joints:
-                if cmd.name in self.joint_name_to_index:
-                    idx = self.joint_name_to_index[cmd.name]
-                    self.state.vendor_command[idx] = cmd.position    
-                    
     def _control_loop(self):
         if not (self.imu_ready and self.joints_ready):
             return
@@ -101,6 +100,29 @@ class ControlMiddleware(Node):
         
         # Build the vector
         obs = self.build_observations()
+
+        # Prepare ONNX inputs
+        inputs = {"obs": obs, "hidden_state": self.h_state, "cell_state": self.c_state}
+        action, next_hidden_state, next_cell_state = self.ort_session.run(None, inputs)
+
+        # Update LSTM states
+        self.h_state = next_hidden_state
+        self.c_state = next_cell_state
+        self.state.last_action = action.flatten() # Store last action for next obs
+
+        # 5. Publish Command (Optional for now)
+        # self.publish_action(action.flatten())
+
+        # Handle the 1-second print (50Hz * 1s = 50 steps)
+        self.print_counter += 1
+        if self.print_counter >= 50:
+            # Format the 47-dim array for readability
+            obs_list = obs.flatten().tolist()
+            formatted_obs = ", ".join([f"{x:.3f}" for x in obs_list])
+            
+            self.get_logger().info(f"\n--- FULL OBSERVATION (47 Dims) ---\n{formatted_obs}\n----------------------------------")
+            
+            self.print_counter = 0 # Reset the counter        
 
     def build_observations(self):
         # 1. IMU Math 
@@ -122,13 +144,13 @@ class ControlMiddleware(Node):
             [np.sin(self.phase), np.cos(self.phase)] # 2
         ]).astype(np.float32).reshape(1, -1)
 
-        # 4. Logger Output (Summarized for readability)
-        self.get_logger().info(
-            f"OBS OK | Grav: {prop_gravity[0]:.2f},{prop_gravity[1]:.2f},{prop_gravity[2]:.2f} | "
-            f"Knee_L/R: {self.state.joint_pos[3]:.2f}/{self.state.joint_pos[9]:.2f} | "
-            f"Phase_S: {np.sin(self.phase):.2f}"
-        )       
         return obs
+    
+    def reset_lstm_memory(self):
+        self.h_state.fill(0.0)
+        self.c_state.fill(0.0)
+        self.state.last_action.fill(0.0)
+        self.get_logger().info("LSTM memory reset to zeros.")
 
 def main():
     rclpy.init()

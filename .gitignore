@@ -171,6 +171,7 @@ cython_debug/
 # logs
 log/
 rosbags/
+record/
 
 # exported videos
 videos
